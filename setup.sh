@@ -7,7 +7,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 T="$HOME/.config/nvim"
 
 if ! command -v stow >/dev/null; then
-	if [ "$(uname)" = Darwin ]; then brew install stow; else sudo pacman -S --needed stow; fi
+	if [ "$(uname)" = Darwin ]; then brew install stow; else sudo pacman -S --needed --noconfirm stow; fi
 fi
 
 echo "==> nvim: stow config into $T"
