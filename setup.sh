@@ -16,6 +16,10 @@ mkdir -p "$T"
 find "$T" -type l | while read -r l; do
 	case $(readlink "$l") in */hypr-mac/.config/nvim/* | */dotfiles/.config/nvim/*) rm "$l" ;; esac
 done
+# top-level links into some other config (an old ~/.dotfiles/nvim-config) block stow: drop them, their files stay
+find "$T" -mindepth 1 -maxdepth 1 -type l | while read -r l; do
+	case $(realpath -m "$l") in "$REPO"/*) ;; *) rm "$l" ;; esac
+done
 # lua/ and plugin/ are linked whole (stow folds them), so new plugin files show up here and on other machines
 # without re-running this. Real directories in the way (Omarchy's starter config, or per-file links from an older
 # version of this script) are emptied of links into this repo and, if anything is left, moved to .bak.
